@@ -2143,11 +2143,17 @@ let deferredInstallPrompt = null;
 
 function initPwaInstall() {
   const installBtn = document.getElementById('pwa-install-btn');
+  const isStandaloneApp =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
+    window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith('android-app://');
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    if (installBtn && !window.matchMedia('(display-mode: standalone)').matches) {
+    if (installBtn && !isStandaloneApp) {
       installBtn.style.display = 'inline-flex';
     }
   });
